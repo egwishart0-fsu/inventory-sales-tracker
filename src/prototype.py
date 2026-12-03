@@ -57,6 +57,21 @@ def validate_sale_amount(quantity, sale_amount):
         raise ValueError("Sale amount must be greater than 0")
     if sale_amount > quantity:
         raise ValueError("Not enough inventory available")
+#-------------------------------------------------------------------------------------------
+# Inventory report
+def inventory_report():
+    print("\nInventory Report")
+    for product in inventory:
+        print(
+            f"Name: {product['name']}, "
+            f"SKU: {product['sku']}, "
+            f"Category: {product['category']}, "
+            f"Price: ${product['price']:.2f}, "
+            f"Quantity: {product['quantity']}"
+        )
+        if product["quantity"] <= product["low_stock"]:
+            print("LOW STOCK WARNING")
+
 #--------------------------------------------------------------------------------------------------------
 #Find product by sku
 def find_product(sku):
@@ -91,28 +106,6 @@ def add_product():
     except ValueError as error:
         print(error)
 
-#-------------------------------------------------------------------------------------------------------
-# Restock Inventory
-def restock_inventory():
-    print("\nRestock Inventory")
-    sku = input("Enter SKU: ")
-    product = find_product(sku)
-
-    if product is None:
-        print("Product was not found")
-        return
-
-    try:
-        amount = int(input("Enter restock amount: "))
-        if amount <= 0:
-            raise ValueError("Restock amount must be greater than 0")
-        print("Starting Quantity:", product["quantity"])
-        product["quantity"] += amount
-        print("Restocked:", amount)
-        print("New Quantity:", product["quantity"])
-    except ValueError as error:
-        print("Error:", error)
-
 #----------------------------------------------------------------------------------------------
 # Record a Sale
 def record_sale():
@@ -143,20 +136,27 @@ def record_sale():
     except ValueError as error:
         print("Sale Rejected:", error)
 
-#-------------------------------------------------------------------------------------------
-# Inventory report
-def inventory_report():
-    print("\nInventory Report")
-    for product in inventory:
-        print(
-            f"Name: {product['name']}, "
-            f"SKU: {product['sku']}, "
-            f"Category: {product['category']}, "
-            f"Price: ${product['price']:.2f}, "
-            f"Quantity: {product['quantity']}"
-        )
-        if product["quantity"] <= product["low_stock"]:
-            print("LOW STOCK WARNING")
+#-------------------------------------------------------------------------------------------------------
+# Restock Inventory
+def restock_inventory():
+    print("\nRestock Inventory")
+    sku = input("Enter SKU: ")
+    product = find_product(sku)
+
+    if product is None:
+        print("Product was not found")
+        return
+
+    try:
+        amount = int(input("Enter restock amount: "))
+        if amount <= 0:
+            raise ValueError("Restock amount must be greater than 0")
+        print("Starting Quantity:", product["quantity"])
+        product["quantity"] += amount
+        print("Restocked:", amount)
+        print("New Quantity:", product["quantity"])
+    except ValueError as error:
+        print("Error:", error)
 
 # --------------------------------------------------
 # Save and Load
@@ -176,9 +176,7 @@ def display_menu():
     print("4. Restock Inventory")
     print("5. Save Data")
     print("6. Load Data")
-    print("7. Exit")
-
-
+    print("7. Quit")
 
 # --------------------------------------------------
 # Main Program
