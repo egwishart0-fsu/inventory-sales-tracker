@@ -1,6 +1,6 @@
 # Inventory Sales Tracker
 # Emily Wishart
-# Week 6
+# Week 7
 # This program validates information, stores inventory, and runs sales for a small pottery business.
 #---------------------------------------------------------------------------------------------
 # Product inventory
@@ -48,8 +48,9 @@ def validate_product(name, sku, category, price, quantity):
         raise ValueError("Quantity must be greater than or equal to 0")
 
 def validate_sku(new_sku):
+    new_sku = new_sku.strip().upper()
     for product in inventory:
-        if product["sku"] == new_sku:
+        if product["sku"].upper() == new_sku:
             raise ValueError("SKU already exists")
 
 def validate_sale_amount(quantity, sale_amount):
@@ -73,18 +74,28 @@ def inventory_report():
             print("LOW STOCK WARNING")
 
 #--------------------------------------------------------------------------------------------------------
-#Find & search product by SKU
+#Find product by SKU
 def find_product(sku):
+    sku = sku.strip().upper()
     for product in inventory:
-        if product["sku"] == sku:
+        if product["sku"].upper() == sku:
             return product
     return None
+#--------------------------------------------------------------------------------------------------------
+#Find product by name
+def find_product_name(name):
+    name = name.strip().casefold()
+    for product in inventory:
+        if name in product["name"].casefold():
+            return product
+    return None
+
+#--------------------------------------------------------------------------------------------------------
+#Search product by SKU
 def search_product():
     print("\nFind Product By SKU")
-
-    sku = input("Enter SKU: ")
+    sku = input("Enter SKU: ").strip().upper()
     product = find_product(sku)
-
     if product is not None:
         print("Name:", product["name"])
         print("SKU:", product["sku"])
@@ -93,13 +104,28 @@ def search_product():
         print("Quantity:", product["quantity"])
     else:
         print("Product not found.")
+#--------------------------------------------------------------------------------------------------------
+#Search product by name
+def search_product_name():
+    print("\nFind Product By Name")
+    name = input("Enter Product Name: ").strip().casefold()
+    product = find_product_name(name)
+    if product is not None:
+        print("Name:", product["name"])
+        print("SKU:", product["sku"])
+        print("Category:", product["category"])
+        print("Price: $" + format(product["price"], ".2f"))
+        print("Quantity:", product["quantity"])
+    else:
+        print("Product not found.")
+
 #---------------------------------------------------------------------------------------------------------
 #Add product
 def add_product():
     print("\nAdd Product")
     try:
         name = input("Enter product name: ")
-        sku = input("Enter SKU: ")
+        sku = input("Enter SKU: ").strip().upper()
         category = input("Enter category: ")
         price = float(input("Enter price: "))
         quantity = int(input("Enter starting quantity: "))
@@ -124,7 +150,7 @@ def add_product():
 # Record a Sale
 def record_sale():
     print("\nRecord Sale")
-    sku = input("Enter SKU: ")
+    sku = input("Enter SKU: ").strip().upper()
     product = find_product(sku)
 
     if product is None:
@@ -154,7 +180,7 @@ def record_sale():
 # Restock Inventory
 def restock_inventory():
     print("\nRestock Inventory")
-    sku = input("Enter SKU: ")
+    sku = input("Enter SKU: ").strip().upper()
     product = find_product(sku)
 
     if product is None:
@@ -189,9 +215,10 @@ def display_menu():
     print("3. Record Sale")
     print("4. Restock Inventory")
     print("5. Find Product by SKU")
-    print("6. Save Data")
-    print("7. Load Data")
-    print("8. Quit")
+    print("6. Find Product by Name")
+    print("7. Save Data")
+    print("8. Load Data")
+    print("9. Quit")
 
 # --------------------------------------------------
 # Main Program
@@ -210,10 +237,12 @@ def main():
         elif choice == "5":
             search_product()
         elif choice == "6":
-            save_data()
+            search_product_name()
         elif choice == "7":
-            load_data()
+            save_data()
         elif choice == "8":
+            load_data()
+        elif choice == "9":
             print("Program Closed")
             break
         else:
