@@ -73,18 +73,16 @@ Sale Rejected: Invalid Sale Amount
 
 Week 5
 ------------------------------------------------------------------------------------------------------------------------
-Write pseudocode for add product, restock, record sale, and inventory report workflows.
-Break each workflow into small functions and identify the order in which you will implement and test them.
-Make a menu mock-up in the README with options for product management, transactions, reports, save, load, and quit.
-Checkpoint deliverable: Project charter, pseudocode, tests, and an updated working prototype.
+Progress: Reworked inventory into a list format so that a new product can be added by appending the list. Added a menu at the bottom with number options to view inventory, add product, record a sale, restock, save, load, and quit. From the number entered the program will run the according function. I also defined the menu as the main function. Each menu option was tested and works as expected.
 
-
-
-
-
-
-
-
+Menu
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Save Data
+6. Load Data
+7. Quit
 
 
 Week 6
