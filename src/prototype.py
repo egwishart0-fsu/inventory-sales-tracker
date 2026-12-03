@@ -170,13 +170,14 @@ def load_data():
 def display_menu():
     print("\n")
     print("INVENTORY SALES TRACKER")
-    print("1. Add Product")
-    print("2. Restock Inventory")
+    print("1. Inventory Report")
+    print("2. Add Product")
     print("3. Record Sale")
-    print("4. Inventory Report")
+    print("4. Restock Inventory")
     print("5. Save Data")
     print("6. Load Data")
-    print("7. Quit")
+    print("7. Exit")
+
 
 
 # --------------------------------------------------
@@ -184,15 +185,15 @@ def display_menu():
 def main():
     while True:
         display_menu()
-        choice = input("Enter menu option: ")
+        choice = input("Enter a number from the menu options: ")
         if choice == "1":
-            add_product()
+            inventory_report()
         elif choice == "2":
-            restock_inventory()
+            add_product()
         elif choice == "3":
             record_sale()
         elif choice == "4":
-            inventory_report()
+            restock_inventory()
         elif choice == "5":
             save_data()
         elif choice == "6":
