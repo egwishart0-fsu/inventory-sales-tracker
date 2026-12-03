@@ -170,7 +170,10 @@ Process finished with exit code 0
 Week 7
 ------------------------------------------------------------------------------------------------------------------------
 
-
+Normalize SKUs and search text consistently, such as trimming spaces and using uppercase SKUs.
+Add partial, case-insensitive product-name search.
+Review all user-facing prompts and reports for readable labels and two-decimal prices.
+Checkpoint deliverable: A running menu program, search feature, README test log, and a tagged repository checkpoint.
 
 
 
