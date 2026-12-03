@@ -86,7 +86,7 @@ Menu
 
 Week 6
 ------------------------------------------------------------------------------------------------------------------------
-Added to menu to allow the user to find a product with SKU. The menu repeats itself after every function request until the user inputs the "Quit", which will stop the program. The functions are all separate. The menu was simplified to call on a function instead of containing each within its loop.
+Progress: Added to menu to allow the user to find a product with SKU. The menu repeats itself after every function request until the user inputs the "Quit", which will stop the program. The functions are all separate. The menu was simplified to call on a function instead of containing each within its loop.
 
 Acceptance check: Add a product, restock it, sell part of it, view the result, and quit without an exception.
 
@@ -169,12 +169,45 @@ Process finished with exit code 0
 
 Week 7
 ------------------------------------------------------------------------------------------------------------------------
+Progress: Normalized all entries for SKUs by adding .strip().upper(). Added find product by name to the menu options. The name search includes partial, case insensitive product name searches, so entering "tea" will find "teapot". This is shown below.
+/Users/emilywishart/PycharmProjects/WelcomeScreen/.venv/bin/python /Users/emilywishart/PycharmProjects/WelcomeScreen/sem_project.py 
 
-Normalize SKUs and search text consistently, such as trimming spaces and using uppercase SKUs.
-Add partial, case-insensitive product-name search.
-Review all user-facing prompts and reports for readable labels and two-decimal prices.
-Checkpoint deliverable: A running menu program, search feature, README test log, and a tagged repository checkpoint.
 
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Find Product by Name
+7. Save Data
+8. Load Data
+9. Quit
+Enter a number from the menu options: 6
+
+Find Product By Name
+Enter Product Name: tea
+Name: Teapot
+SKU: 003
+Category: Kitchenware
+Price: $25.00
+Quantity: 30
+
+
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Find Product by Name
+7. Save Data
+8. Load Data
+9. Quit
+Enter a number from the menu options: 9
+Program Closed
+
+Process finished with exit code 0
 
 
 Week 8
