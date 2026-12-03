@@ -73,21 +73,26 @@ def inventory_report():
             print("LOW STOCK WARNING")
 
 #--------------------------------------------------------------------------------------------------------
-#Find product by SKU
-def find_product():
-    print("\nFind Product")
-    sku = input("Enter SKU: ")
+#Find & search product by SKU
+def find_product(sku):
     for product in inventory:
         if product["sku"] == sku:
-            print("\nProduct Found")
-            print("Name:", product["name"])
-            print("SKU:", product["sku"])
-            print("Category:", product["category"])
-            print("Price: $" + format(product["price"], ".2f"))
-            print("Quantity:", product["quantity"])
-            return
-        else:
-            print("Product not found.")
+            return product
+    return None
+def search_product():
+    print("\nFind Product By SKU")
+
+    sku = input("Enter SKU: ")
+    product = find_product(sku)
+
+    if product is not None:
+        print("Name:", product["name"])
+        print("SKU:", product["sku"])
+        print("Category:", product["category"])
+        print("Price: $" + format(product["price"], ".2f"))
+        print("Quantity:", product["quantity"])
+    else:
+        print("Product not found.")
 #---------------------------------------------------------------------------------------------------------
 #Add product
 def add_product():
@@ -203,7 +208,7 @@ def main():
         elif choice == "4":
             restock_inventory()
         elif choice == "5":
-            find_product()
+            search_product()
         elif choice == "6":
             save_data()
         elif choice == "7":
