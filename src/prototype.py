@@ -1,6 +1,6 @@
 # Inventory Sales Tracker
 # Emily Wishart
-# Week 5
+# Week 6
 # This program validates information, stores inventory, and runs sales for a small pottery business.
 #---------------------------------------------------------------------------------------------
 # Product inventory
@@ -73,12 +73,21 @@ def inventory_report():
             print("LOW STOCK WARNING")
 
 #--------------------------------------------------------------------------------------------------------
-#Find product by sku
-def find_product(sku):
+#Find product by SKU
+def find_product():
+    print("\nFind Product")
+    sku = input("Enter SKU: ")
     for product in inventory:
         if product["sku"] == sku:
-            return product
-    return None
+            print("\nProduct Found")
+            print("Name:", product["name"])
+            print("SKU:", product["sku"])
+            print("Category:", product["category"])
+            print("Price: $" + format(product["price"], ".2f"))
+            print("Quantity:", product["quantity"])
+            return
+        else:
+            print("Product not found.")
 #---------------------------------------------------------------------------------------------------------
 #Add product
 def add_product():
@@ -174,9 +183,10 @@ def display_menu():
     print("2. Add Product")
     print("3. Record Sale")
     print("4. Restock Inventory")
-    print("5. Save Data")
-    print("6. Load Data")
-    print("7. Quit")
+    print("5. Find Product by SKU")
+    print("6. Save Data")
+    print("7. Load Data")
+    print("8. Quit")
 
 # --------------------------------------------------
 # Main Program
@@ -193,10 +203,12 @@ def main():
         elif choice == "4":
             restock_inventory()
         elif choice == "5":
-            save_data()
+            find_product()
         elif choice == "6":
-            load_data()
+            save_data()
         elif choice == "7":
+            load_data()
+        elif choice == "8":
             print("Program Closed")
             break
         else:
