@@ -84,15 +84,87 @@ Menu
 6. Load Data
 7. Quit
 
-
 Week 6
 ------------------------------------------------------------------------------------------------------------------------
+Added to menu to allow the user to find a product with SKU. The menu repeats itself after every function request until the user inputs the "Quit", which will stop the program. The functions are all separate. The menu was simplified to call on a function instead of containing each within its loop.
+
+Acceptance check: Add a product, restock it, sell part of it, view the result, and quit without an exception.
+
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Save Data
+7. Load Data
+8. Quit
+Enter a number from the menu options: 2
+
+Add Product
+Enter product name: Plate
+Enter SKU: 004
+Enter category: Kitchenware
+Enter price: 5.00
+Enter starting quantity: 50
+New Product Added
 
 
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Save Data
+7. Load Data
+8. Quit
+Enter a number from the menu options: 4
+
+Restock Inventory
+Enter SKU: 004
+Enter restock amount: 5
+Starting Quantity: 50
+Restocked: 5
+New Quantity: 55
 
 
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Save Data
+7. Load Data
+8. Quit
+Enter a number from the menu options: 3
+
+Record Sale
+Enter SKU: 004
+Enter quantity sold: 6
+
+Starting Quantity: 55
+Quantity Sold: 6
+Remaining Quantity: 49
+
+Sales Receipt
+Plate x 6 @ $5.00 = $30.00
 
 
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Save Data
+7. Load Data
+8. Quit
+Enter a number from the menu options: 8
+Program Closed
+
+Process finished with exit code 0
 
 
 Week 7
