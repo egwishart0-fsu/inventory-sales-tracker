@@ -1,138 +1,205 @@
 # Inventory Sales Tracker
 # Emily Wishart
-# Week 4
+# Week 5
 # This program validates information, stores inventory, and runs sales for a small pottery business.
-
-# Product 1 information
-mug_name = "Mug"
-mug_sku = "001"
-mug_category = "Kitchenware"
-mug_price = 8.50
-mug_quantity = 100
-mug_low_stock = 5
-mug_active = True
-
-# Product 2 information
-bowl_name = "Bowl"
-bowl_sku = "002"
-bowl_category = "Kitchenware"
-bowl_price = 6.50
-bowl_quantity = 85
-bowl_low_stock = 10
-bowl_active = True
-
-# Product 3 information
-teapot_name = "Teapot"
-teapot_sku = "003"
-teapot_category = "Kitchenware"
-teapot_price = 25.00
-teapot_quantity = 30
-teapot_low_stock = 5
-teapot_active = True
+#---------------------------------------------------------------------------------------------
+# Product inventory
+inventory = [
+    {
+        "name": "Mug",
+        "sku": "001",
+        "category": "Kitchenware",
+        "price": 8.50,
+        "quantity": 100,
+        "low_stock": 5,
+        "active": True
+    },
+    {
+        "name": "Bowl",
+        "sku": "002",
+        "category": "Kitchenware",
+        "price": 6.50,
+        "quantity": 85,
+        "low_stock": 10,
+        "active": True
+    },
+    {
+        "name": "Teapot",
+        "sku": "003",
+        "category": "Kitchenware",
+        "price": 25.00,
+        "quantity": 30,
+        "low_stock": 5,
+        "active": True
+    }
+]
 #--------------------------------------------------------------------------------------
 # Validate Product Information
-print("\nProduct Validation")
 def validate_product(name, sku, category, price, quantity):
     if name.strip() == "":
-        raise ValueError ("Name cannot be blank")
+        raise ValueError("Name cannot be blank")
     if sku.strip() == "":
-        raise ValueError ("SKU cannot be blank")
+        raise ValueError("SKU cannot be blank")
     if category.strip() == "":
-        raise ValueError ("Category cannot be blank")
+        raise ValueError("Category cannot be blank")
     if price <= 0:
-        raise ValueError ("Price must be greater than 0")
+        raise ValueError("Price must be greater than 0")
     if quantity < 0:
-        raise ValueError ("Quantity must be greater than or equal to 0")
+        raise ValueError("Quantity must be greater than or equal to 0")
 
-
-try:
-    validate_product(mug_name, mug_sku, mug_category, mug_price, mug_quantity)
-    print("Mug: Product Information is Valid")
-except ValueError as error:
-    print("Mug: Invalid:", error)
-
-try:
-    validate_product(bowl_name, bowl_sku, bowl_category, bowl_price, bowl_quantity)
-    print("Bowl: Product Information is Valid")
-except ValueError as error:
-    print("Bowl: Invalid:", error)
-
-try:
-    validate_product(teapot_name, teapot_sku, teapot_category, teapot_price, teapot_quantity)
-    print("Teapot: Product Information is Valid")
-except ValueError as error:
-    print("Teapot: Invalid:", error)
-
-# Check for Duplicate SKU
-def validate_sku(new_sku, existing_skus):
-    for sku in existing_skus:
-        if new_sku == sku:
+def validate_sku(new_sku):
+    for product in inventory:
+        if product["sku"] == new_sku:
             raise ValueError("SKU already exists")
-    print("SKU is available")
 
-# Test Duplicate SKU
-existing_skus = [mug_sku, bowl_sku, teapot_sku]
-try:
-    validate_sku("001", existing_skus)
+def validate_sale_amount(quantity, sale_amount):
+    if sale_amount <= 0:
+        raise ValueError("Sale amount must be greater than 0")
+    if sale_amount > quantity:
+        raise ValueError("Not enough inventory available")
+#--------------------------------------------------------------------------------------------------------
+#Find product by sku
+def find_product(sku):
+    for product in inventory:
+        if product["sku"] == sku:
+            return product
+    return None
+#---------------------------------------------------------------------------------------------------------
+#Add product
+def add_product():
+    print("\nAdd Product")
+    try:
+        name = input("Enter product name: ")
+        sku = input("Enter SKU: ")
+        category = input("Enter category: ")
+        price = float(input("Enter price: "))
+        quantity = int(input("Enter starting quantity: "))
+        validate_product(name,sku,category,price,quantity)
+        validate_sku(sku)
+        new_product = {
+            "name": name,
+            "sku": sku,
+            "category": category,
+            "price": price,
+            "quantity": quantity,
+            "low_stock": 5,
+            "active": True
+        }
+        inventory.append(new_product)
+        print("New Product Added")
 
-except ValueError as error:
-    print("New SKU rejected: duplicate", error)
+    except ValueError as error:
+        print(error)
 
 #-------------------------------------------------------------------------------------------------------
-
 # Restock Inventory
-print("\nRestock")
-restock_amount = 10
-print("Product:", teapot_name)
-print("Starting Quantity:", teapot_quantity)
+def restock_inventory():
+    print("\nRestock Inventory")
+    sku = input("Enter SKU: ")
+    product = find_product(sku)
 
-teapot_quantity = teapot_quantity + restock_amount
-print("Restocked:", restock_amount)
-print("New Quantity:", teapot_quantity)
+    if product is None:
+        print("Product was not found")
+        return
+
+    try:
+        amount = int(input("Enter restock amount: "))
+        if amount <= 0:
+            raise ValueError("Restock amount must be greater than 0")
+        print("Starting Quantity:", product["quantity"])
+        product["quantity"] += amount
+        print("Restocked:", amount)
+        print("New Quantity:", product["quantity"])
+    except ValueError as error:
+        print("Error:", error)
+
 #----------------------------------------------------------------------------------------------
-
 # Record a Sale
-print("\nRecord Sale")
-sale_amount = 3
+def record_sale():
+    print("\nRecord Sale")
+    sku = input("Enter SKU: ")
+    product = find_product(sku)
 
-def validate_sale_amount(sale_amount):
-    if sale_amount <= 0 or sale_amount > mug_quantity::
-        raise ValueError("Invalid Sale Amount")
-    return sale_amount
+    if product is None:
+        print("Product was not found.")
+        return
 
-try:
-    validate_sale_amount(sale_amount)
+    try:
+        sale_amount = int(input("Enter quantity sold: "))
+        validate_sale_amount(product["quantity"],sale_amount)
+        subtotal = product["price"] * sale_amount
 
-    print("Product:", mug_name)
-    print("Starting Quantity:", mug_quantity)
+        print("\nStarting Quantity:",product["quantity"])
 
-    # Calculate the sale subtotal
-    subtotal = mug_price * sale_amount
+        product["quantity"] -= sale_amount
 
-    # Subtract sold items from inventory
-    mug_quantity = mug_quantity - sale_amount
+        print("Quantity Sold:", sale_amount)
+        print("Remaining Quantity:",
+              product["quantity"])
 
-    print("Quantity Sold:", sale_amount)
-    print("Remaining Quantity:", mug_quantity)
+        print("\nSales Receipt")
+        print(product["name"], "x",sale_amount,"@ $" + format(product["price"], ".2f"),"= $" + format(subtotal, ".2f"))
 
-    # Sales receipt
-    print("\nSales Receipt")
-    print(mug_name, "x", sale_amount, "@ $" + format(mug_price, ".2f"), "=", "$" + format(subtotal, ".2f"))
+    except ValueError as error:
+        print("Sale Rejected:", error)
 
-except ValueError as error:
-    print("Sale Rejected:", error)
 #-------------------------------------------------------------------------------------------
-
 # Inventory report
-print("\nInventory Report")
+def inventory_report():
+    print("\nInventory Report")
+    for product in inventory:
+        print(
+            f"Name: {product['name']}, "
+            f"SKU: {product['sku']}, "
+            f"Category: {product['category']}, "
+            f"Price: ${product['price']:.2f}, "
+            f"Quantity: {product['quantity']}"
+        )
+        if product["quantity"] <= product["low_stock"]:
+            print("LOW STOCK WARNING")
 
-print("Name:", mug_name, ", SKU:", mug_sku, ", Category:", mug_category,
-f", Price: $ {mug_price:.2f}", ", Quantity:", mug_quantity)
+# --------------------------------------------------
+# Save and Load
+def save_data():
+    print("\nSave feature coming in future milestone.")
+def load_data():
+    print("\nLoad feature coming in future milestone.")
 
-print("Name:", bowl_name, ", SKU:", bowl_sku, ", Category:", bowl_category,
-f", Price: $ {bowl_price:.2f}", ", Quantity:", bowl_quantity)
+# --------------------------------------------------
+# Menu
+def display_menu():
+    print("\n")
+    print("INVENTORY SALES TRACKER")
+    print("1. Add Product")
+    print("2. Restock Inventory")
+    print("3. Record Sale")
+    print("4. Inventory Report")
+    print("5. Save Data")
+    print("6. Load Data")
+    print("7. Quit")
 
-print("Name:", teapot_name, ", SKU:", teapot_sku, ", Category:", teapot_category,
-f", Price: $ {teapot_price:.2f}", ", Quantity:", teapot_quantity)
-#-------------------------------------------------------------------------------------------
 
+# --------------------------------------------------
+# Main Program
+def main():
+    while True:
+        display_menu()
+        choice = input("Enter menu option: ")
+        if choice == "1":
+            add_product()
+        elif choice == "2":
+            restock_inventory()
+        elif choice == "3":
+            record_sale()
+        elif choice == "4":
+            inventory_report()
+        elif choice == "5":
+            save_data()
+        elif choice == "6":
+            load_data()
+        elif choice == "7":
+            print("Program Closed")
+            break
+        else:
+            print("Invalid option. Try again.")
+main()
