@@ -3,36 +3,18 @@
 # Week 7
 # This program validates information, stores inventory, and runs sales for a small pottery business.
 #---------------------------------------------------------------------------------------------
+from models import (Product, Sale, Restock)
+from storage import save_products, load_products
+
 # Product inventory
-inventory = [
-    {
-        "name": "Mug",
-        "sku": "001",
-        "category": "Kitchenware",
-        "price": 8.50,
-        "quantity": 100,
-        "low_stock": 5,
-        "active": True
-    },
-    {
-        "name": "Bowl",
-        "sku": "002",
-        "category": "Kitchenware",
-        "price": 6.50,
-        "quantity": 85,
-        "low_stock": 10,
-        "active": True
-    },
-    {
-        "name": "Teapot",
-        "sku": "003",
-        "category": "Kitchenware",
-        "price": 25.00,
-        "quantity": 30,
-        "low_stock": 5,
-        "active": True
-    }
-]
+inventory = {
+    "001": Product("001","Mug","Kitchenware",8.50,100,5,True),
+    "002": Product("002","Bowl","Kitchenware",6.50,85,10,True),
+    "003": Product("003","Teapot","Kitchenware",25.00,30,5,True)
+}
+#------------------------------------------------------------------------------------------
+sales_history = []
+restock_history = []
 #--------------------------------------------------------------------------------------
 # Validate Product Information
 def validate_product(name, sku, category, price, quantity):
@@ -49,9 +31,9 @@ def validate_product(name, sku, category, price, quantity):
 
 def validate_sku(new_sku):
     new_sku = new_sku.strip().upper()
-    for product in inventory:
-        if product["sku"].upper() == new_sku:
-            raise ValueError("SKU already exists")
+    if new_sku in inventory:
+        raise ValueError("SKU already exists")
+
 
 def validate_sale_amount(quantity, sale_amount):
     if sale_amount <= 0:
@@ -62,31 +44,28 @@ def validate_sale_amount(quantity, sale_amount):
 # Inventory report
 def inventory_report():
     print("\nInventory Report")
-    for product in inventory:
+    for sku, product in inventory.items():
         print(
-            f"Name: {product['name']}, "
-            f"SKU: {product['sku']}, "
-            f"Category: {product['category']}, "
-            f"Price: ${product['price']:.2f}, "
-            f"Quantity: {product['quantity']}"
+            f"Name: {product.name}, "
+            f"SKU: {product.sku}, "
+            f"Category: {product.category}, "
+            f"Price: ${product.price:.2f}, "
+            f"Quantity: {product.quantity}"
         )
-        if product["quantity"] <= product["low_stock"]:
+        if product.is_low_stock():
             print("LOW STOCK WARNING")
 
 #--------------------------------------------------------------------------------------------------------
 #Find product by SKU
 def find_product(sku):
     sku = sku.strip().upper()
-    for product in inventory:
-        if product["sku"].upper() == sku:
-            return product
-    return None
+    return inventory.get(sku)
 #--------------------------------------------------------------------------------------------------------
 #Find product by name
 def find_product_name(name):
     name = name.strip().casefold()
-    for product in inventory:
-        if name in product["name"].casefold():
+    for product in inventory.values():
+        if name in product.name.casefold():
             return product
     return None
 
@@ -97,11 +76,11 @@ def search_product():
     sku = input("Enter SKU: ").strip().upper()
     product = find_product(sku)
     if product is not None:
-        print("Name:", product["name"])
-        print("SKU:", product["sku"])
-        print("Category:", product["category"])
-        print("Price: $" + format(product["price"], ".2f"))
-        print("Quantity:", product["quantity"])
+        print("Name:", product.name)
+        print("SKU:", product.sku)
+        print("Category:", product.category)
+        print("Price: $" + format(product.price, ".2f"))
+        print("Quantity:", product.quantity)
     else:
         print("Product not found.")
 #--------------------------------------------------------------------------------------------------------
@@ -111,11 +90,11 @@ def search_product_name():
     name = input("Enter Product Name: ").strip().casefold()
     product = find_product_name(name)
     if product is not None:
-        print("Name:", product["name"])
-        print("SKU:", product["sku"])
-        print("Category:", product["category"])
-        print("Price: $" + format(product["price"], ".2f"))
-        print("Quantity:", product["quantity"])
+        print("Name:", product.name)
+        print("SKU:", product.sku)
+        print("Category:", product.category)
+        print("Price: $" + format(product.price, ".2f"))
+        print("Quantity:", product.quantity)
     else:
         print("Product not found.")
 
@@ -131,16 +110,8 @@ def add_product():
         quantity = int(input("Enter starting quantity: "))
         validate_product(name,sku,category,price,quantity)
         validate_sku(sku)
-        new_product = {
-            "name": name,
-            "sku": sku,
-            "category": category,
-            "price": price,
-            "quantity": quantity,
-            "low_stock": 5,
-            "active": True
-        }
-        inventory.append(new_product)
+        new_product = Product(sku,name,category,price,quantity,5,True)
+        inventory[sku] = new_product
         print("New Product Added")
 
     except ValueError as error:
@@ -152,30 +123,48 @@ def record_sale():
     print("\nRecord Sale")
     sku = input("Enter SKU: ").strip().upper()
     product = find_product(sku)
-
     if product is None:
         print("Product was not found.")
         return
-
     try:
         sale_amount = int(input("Enter quantity sold: "))
-        validate_sale_amount(product["quantity"],sale_amount)
-        subtotal = product["price"] * sale_amount
+        starting_quantity = product.quantity
+        validate_sale_amount(product.quantity,sale_amount)
+        subtotal = product.price * sale_amount
+        product.sell(sale_amount)
+        sale = Sale(
+            product.sku,
+            product.name,
+            sale_amount,
+            product.price,
+            subtotal
+        )
+        sales_history.append(sale)
 
-        print("\nStarting Quantity:",product["quantity"])
-
-        product["quantity"] -= sale_amount
+        print("\nStarting Quantity:",starting_quantity)
 
         print("Quantity Sold:", sale_amount)
-        print("Remaining Quantity:",
-              product["quantity"])
+        print("Remaining Quantity:", product.quantity)
 
         print("\nSales Receipt")
-        print(product["name"], "x",sale_amount,"@ $" + format(product["price"], ".2f"),"= $" + format(subtotal, ".2f"))
+        print(product.name, "x",sale_amount,"@ $" + format(product.price, ".2f"),"= $" + format(subtotal, ".2f"))
 
     except ValueError as error:
         print("Sale Rejected:", error)
+#------------------------------------------------------------------------------------------
+def sales_history_report():
+    print("\nSales History")
+    if not sales_history:
+        print("No sales recorded.")
+        return
+    for sale in sales_history:
 
+        print(
+            f"SKU: {sale.sku}, "
+            f"Product: {sale.name}, "
+            f"Quantity: {sale.quantity}, "
+            f"Subtotal: ${sale.subtotal:.2f}"
+        )
 #-------------------------------------------------------------------------------------------------------
 # Restock Inventory
 def restock_inventory():
@@ -189,21 +178,56 @@ def restock_inventory():
 
     try:
         amount = int(input("Enter restock amount: "))
+        starting_quantity = product.quantity
         if amount <= 0:
             raise ValueError("Restock amount must be greater than 0")
-        print("Starting Quantity:", product["quantity"])
-        product["quantity"] += amount
+        print("Starting Quantity:", starting_quantity)
+        product.restock(amount)
+        restock = Restock(product.sku,product.name,amount)
+        restock_history.append(restock)
         print("Restocked:", amount)
-        print("New Quantity:", product["quantity"])
+        print("New Quantity:", product.quantity)
     except ValueError as error:
         print("Error:", error)
+#-----------------------------------------------------------------------
+#Update Product
+def update_product():
+    print("\nUpdate Product")
+    sku = input("Enter SKU: ").strip().upper()
+    product = find_product(sku)
 
-# --------------------------------------------------
-# Save and Load
+    if product is None:
+        print("Product not found.")
+        return
+    new_name = input(f"Name ({product.name}): ")
+    new_category = input(f"Category ({product.category}): ")
+    new_price = input(f"Price ({product.price}): ")
+
+    if new_name:
+        product.name = new_name
+    if new_category:
+        product.category = new_category
+    if new_price:
+        product.price = float(new_price)
+    print("Product updated.")
+
+# ---------------------------------------------------------------------
+# Save
 def save_data():
-    print("\nSave feature coming in future milestone.")
+    try:
+        save_products(inventory)
+        print("Products saved successfully.")
+    except Exception as error:
+        print("Save failed:", error)
+#----------------------------------------------------------------------
+# Load
 def load_data():
-    print("\nLoad feature coming in future milestone.")
+    global inventory
+    try:
+        inventory = load_products()
+        print("Products loaded successfully.")
+    except Exception as error:
+        print("Load failed:", error)
 
 # --------------------------------------------------
 # Menu
@@ -216,9 +240,11 @@ def display_menu():
     print("4. Restock Inventory")
     print("5. Find Product by SKU")
     print("6. Find Product by Name")
-    print("7. Save Data")
-    print("8. Load Data")
-    print("9. Quit")
+    print("7. Update Product")
+    print("8. Sales History")
+    print("9. Save Data")
+    print("10. Load Data")
+    print("11. Quit")
 
 # --------------------------------------------------
 # Main Program
@@ -239,12 +265,18 @@ def main():
         elif choice == "6":
             search_product_name()
         elif choice == "7":
-            save_data()
+            update_product()
         elif choice == "8":
-            load_data()
+            sales_history_report()
         elif choice == "9":
+            save_data()
+        elif choice == "10":
+            load_data()
+        elif choice == "11":
             print("Program Closed")
             break
         else:
             print("Invalid option. Try again.")
-main()
+if __name__ == "__main__":
+    inventory = load_products() or inventory
+    main()
