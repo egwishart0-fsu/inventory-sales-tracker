@@ -212,42 +212,53 @@ Process finished with exit code 0
 
 Week 8
 ------------------------------------------------------------------------------------------------------------------------
+Progress: Converted inventory storage from a list structure to a dictionary keyed by SKU. Added sales history storage using a list of transaction objects. Implemented update product functionality and created inventory, low stock, and sales history reports. Tested reports with multiple sample products and sales.
 
+Acceptance Check: Successfully searched, updated, and reported on five products and three recorded sales.
+
+Results:
 
 
 Week 9
 ------------------------------------------------------------------------------------------------------------------------
-
+Progress: Created a Product class to manage inventory data. Added methods for restocking inventory, recording sales, checking low stock status, and converting product information into dictionary format for storage. Implemented Transaction, Sale, and Restock classes using inheritance.
 
 
 Week 10
 ------------------------------------------------------------------------------------------------------------------------
-
+Progress: Added exception handling using ValueError for invalid user input, missing values, duplicate SKUs, invalid quantities, and oversell attempts. Verified that rejected sales do not affect inventory quantities or sales history.
 
 
 Week 11
 ------------------------------------------------------------------------------------------------------------------------
-
+Progress: Organized the application into separate modules.
 
 
 Week 12
 ------------------------------------------------------------------------------------------------------------------------
-
+Progress: Added JSON persistence.
 
 
 Week 13
 ------------------------------------------------------------------------------------------------------------------------
-
+Progress: Implemented inheritance using a Transaction base class and Sale and Restock subclasses.
 
 
 Week 14
 ------------------------------------------------------------------------------------------------------------------------
-
+Progress: Added recursion using a helper function that recursively totals units sold from the sales history list.
 
 
 Week 15
 ------------------------------------------------------------------------------------------------------------------------
+Progress: Added reporting features:
 
+Inventory Report
+Sales History Report
+Low Stock Report
+Total Revenue Report
+Best Seller Report
+Recursive Units Sold Report
 
 
 Week 16
