@@ -72,6 +72,8 @@ def best_seller_report(sales_history):
 #------------------------------------------------------------------------------------------------------------
 #Recursive Units Sold Report
 def recursive_units_sold(sales, index=0):
+    #Base case
     if index == len(sales):
         return 0
+    #Recursive case
     return sales[index].quantity + recursive_units_sold(sales,index + 1)
