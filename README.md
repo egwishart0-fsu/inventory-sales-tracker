@@ -3,6 +3,21 @@ Inventory-sales-tracker
 Emily Wishart
 Semester Project: Small Store
 
+Project Overview
+------------------------------------------------------------------------------------------------------------------------
+The purpose of this project is to store information for a small business using python. The programs created in this project allow the user to select from a menu to record sales, track inventory, add and update products, restock, and report on all business actions, sales, and product information.
+
+How to run the program
+------------------------------------------------------------------------------------------------------------------------
+Navigate to the src folder and open main.py. From this program you will be presented with menu options for every function available. Simply type the number matching your desired action and input the required information. Once you are done you may also save, load, and finally quit the program from the menu options.
+
+To run the tests navigate to the tests folder, open test_product.py and run.
+
+To view the current data, navigate to the data folder and open the json file.
+
+
+Weekly Progress Reports:
+------------------------------------------------------------------------------------------------------------------------
 Week 2
 ------------------------------------------------------------------------------------------------------------------------
 Progress: Created an initial prototype, with a price, and subtotal calculation.
