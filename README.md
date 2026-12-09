@@ -218,21 +218,485 @@ Acceptance Check: Successfully searched, updated, and reported on five products 
 
 Results:
 
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Find Product by Name
+7. Update Product
+8. Low Stock Report
+9. Restock History Report
+10. Total Revenue Report
+11. Recursive Units Sold
+12. Sales History
+13. Best seller
+14. Save Data
+15. Load Data
+16. Quit
+Enter a number from the menu options: 5
+
+Find Product By SKU
+Enter SKU: 001
+Name: Mug
+SKU: 001
+Category: Kitchenware
+Price: $8.50
+Quantity: 100
+
+
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Find Product by Name
+7. Update Product
+8. Low Stock Report
+9. Restock History Report
+10. Total Revenue Report
+11. Recursive Units Sold
+12. Sales History
+13. Best seller
+14. Save Data
+15. Load Data
+16. Quit
+Enter a number from the menu options: 5
+
+Find Product By SKU
+Enter SKU: 002
+Name: Bowl
+SKU: 002
+Category: Kitchenware
+Price: $6.50
+Quantity: 85
+
+
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Find Product by Name
+7. Update Product
+8. Low Stock Report
+9. Restock History Report
+10. Total Revenue Report
+11. Recursive Units Sold
+12. Sales History
+13. Best seller
+14. Save Data
+15. Load Data
+16. Quit
+Enter a number from the menu options: 5
+
+Find Product By SKU
+Enter SKU: 003
+Name: Teapot
+SKU: 003
+Category: Kitchenware
+Price: $25.00
+Quantity: 30
+
+
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Find Product by Name
+7. Update Product
+8. Low Stock Report
+9. Restock History Report
+10. Total Revenue Report
+11. Recursive Units Sold
+12. Sales History
+13. Best seller
+14. Save Data
+15. Load Data
+16. Quit
+Enter a number from the menu options: 6
+
+Find Product By Name
+Enter Product Name: m
+Name: Mug
+SKU: 001
+Category: Kitchenware
+Price: $8.50
+Quantity: 100
+
+
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Find Product by Name
+7. Update Product
+8. Low Stock Report
+9. Restock History Report
+10. Total Revenue Report
+11. Recursive Units Sold
+12. Sales History
+13. Best seller
+14. Save Data
+15. Load Data
+16. Quit
+Enter a number from the menu options: 6
+
+Find Product By Name
+Enter Product Name: tea
+Name: Teapot
+SKU: 003
+Category: Kitchenware
+Price: $25.00
+Quantity: 30
+
+
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Find Product by Name
+7. Update Product
+8. Low Stock Report
+9. Restock History Report
+10. Total Revenue Report
+11. Recursive Units Sold
+12. Sales History
+13. Best seller
+14. Save Data
+15. Load Data
+16. Quit
+Enter a number from the menu options: 3
+
+Record Sale
+Enter SKU: 001
+Enter quantity sold: 5
+
+Starting Quantity: 100
+Quantity Sold: 5
+Remaining Quantity: 95
+
+Sales Receipt
+Mug x 5 @ $8.50 = $42.50
+
+
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Find Product by Name
+7. Update Product
+8. Low Stock Report
+9. Restock History Report
+10. Total Revenue Report
+11. Recursive Units Sold
+12. Sales History
+13. Best seller
+14. Save Data
+15. Load Data
+16. Quit
+Enter a number from the menu options: 3
+
+Record Sale
+Enter SKU: 004
+Enter quantity sold: 10
+
+Starting Quantity: 50
+Quantity Sold: 10
+Remaining Quantity: 40
+
+Sales Receipt
+Plate x 10 @ $5.00 = $50.00
+
+
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Find Product by Name
+7. Update Product
+8. Low Stock Report
+9. Restock History Report
+10. Total Revenue Report
+11. Recursive Units Sold
+12. Sales History
+13. Best seller
+14. Save Data
+15. Load Data
+16. Quit
+Enter a number from the menu options: 3
+
+Record Sale
+Enter SKU: 002
+Enter quantity sold: 3
+
+Starting Quantity: 85
+Quantity Sold: 3
+Remaining Quantity: 82
+
+Sales Receipt
+Bowl x 3 @ $6.50 = $19.50
+
+
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Find Product by Name
+7. Update Product
+8. Low Stock Report
+9. Restock History Report
+10. Total Revenue Report
+11. Recursive Units Sold
+12. Sales History
+13. Best seller
+14. Save Data
+15. Load Data
+16. Quit
+Enter a number from the menu options: 1
+
+Inventory Report
+Name: Mug, SKU: 001, Category: Kitchenware, Price: $8.50, Quantity: 95
+Name: Bowl, SKU: 002, Category: Kitchenware, Price: $6.50, Quantity: 82
+Name: Teapot, SKU: 003, Category: Kitchenware, Price: $25.00, Quantity: 30
+Name: Plate, SKU: 004, Category: Kitchenware, Price: $5.00, Quantity: 40
+
+
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Find Product by Name
+7. Update Product
+8. Low Stock Report
+9. Restock History Report
+10. Total Revenue Report
+11. Recursive Units Sold
+12. Sales History
+13. Best seller
+14. Save Data
+15. Load Data
+16. Quit
+Enter a number from the menu options: 8
+
+Low Stock Report
+No low stock products.
+
+
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Find Product by Name
+7. Update Product
+8. Low Stock Report
+9. Restock History Report
+10. Total Revenue Report
+11. Recursive Units Sold
+12. Sales History
+13. Best seller
+14. Save Data
+15. Load Data
+16. Quit
+Enter a number from the menu options: 12
+
+Sales History
+SKU: 001, Product: Mug, Quantity: 5, Subtotal: $42.50
+SKU: 004, Product: Plate, Quantity: 10, Subtotal: $50.00
+SKU: 002, Product: Bowl, Quantity: 3, Subtotal: $19.50
+
+
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Find Product by Name
+7. Update Product
+8. Low Stock Report
+9. Restock History Report
+10. Total Revenue Report
+11. Recursive Units Sold
+12. Sales History
+13. Best seller
+14. Save Data
+15. Load Data
+16. Quit
+Enter a number from the menu options: 7
+
+Update Product
+Enter SKU: 001
+Name (Mug): Big Mug
+Category (Kitchenware): Kitchenware
+Price (8.5): 8.5
+Product updated.
+
+
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Find Product by Name
+7. Update Product
+8. Low Stock Report
+9. Restock History Report
+10. Total Revenue Report
+11. Recursive Units Sold
+12. Sales History
+13. Best seller
+14. Save Data
+15. Load Data
+16. Quit
+Enter a number from the menu options: 12
+
+Sales History
+SKU: 001, Product: Mug, Quantity: 5, Subtotal: $42.50
+SKU: 004, Product: Plate, Quantity: 10, Subtotal: $50.00
+SKU: 002, Product: Bowl, Quantity: 3, Subtotal: $19.50
+
+
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Find Product by Name
+7. Update Product
+8. Low Stock Report
+9. Restock History Report
+10. Total Revenue Report
+11. Recursive Units Sold
+12. Sales History
+13. Best seller
+14. Save Data
+15. Load Data
+16. Quit
+Enter a number from the menu options: 16
+Program Closed
+
+Process finished with exit code 0
 
 Week 9
 ------------------------------------------------------------------------------------------------------------------------
-Progress: Created a Product class to manage inventory data. Added methods for restocking inventory, recording sales, checking low stock status, and converting product information into dictionary format for storage. Implemented Transaction, Sale, and Restock classes using inheritance.
+Progress: Created a Product class to store SKU, name, category, price, quantity, low-stock threshold, and active status. Added methods to restock inventory, record sales, check low stock status, and convert product information into a dictionary for JSON storage.
 
+Product
+--------------------------------
+sku
+name
+category
+price
+quantity
+low_stock
+active
+--------------------------------
+restock()
+sell()
+is_low_stock()
+to_dict()
+
+Acceptance check results:
+
+Test 1: invalid quantity sale
+Expected: error message
+Actual: Sale amount must be greater than 0
+
+Test 2: low stock
+Expected: True
+Actual: True
+
+Process finished with exit code 0
 
 Week 10
 ------------------------------------------------------------------------------------------------------------------------
 Progress: Added exception handling using ValueError for invalid user input, missing values, duplicate SKUs, invalid quantities, and oversell attempts. Verified that rejected sales do not affect inventory quantities or sales history.
 
+Acceptance check results:
+
+Test 1: valid sale
+Expected: 6
+Actual: 6
+
+Test 2: invalid sale
+Expected: error message
+Actual: Sale amount must be greater than 0
+
+Test 3: product dictionary
+Expected SKU: 001
+Actual: 001
+
+Test 4: sale object
+Expected Quantity: 2
+Actual: 2
+
+Test 5: oversell attempt
+Expected: error message
+Actual: Not enough inventory available
+Quantity Remains: 10
+
+Test 6: low stock
+Expected: True
+Actual: True
+
+Test 7: not low stock
+Expected: False
+Actual: False
+
+Test 8: valid restock
+Expected: 15
+Actual: 15
+
+Test 9: invalid restock
+Expected: error message
+Actual: Restock amount must be greater than 0
+
+Test 10: restock object
+Expected Quantity: 15
+Actual: 15
+
+Process finished with exit code 0
+
 
 Week 11
 ------------------------------------------------------------------------------------------------------------------------
-Progress: Organized the application into separate modules.
+Progress: Split the main program functions into models.py, inventory.py, reports.py, storage.py.
 
+Contents of each program:
+
+main.py: user menu
+
+models.py: Product, Transaction, Sale, and Restock classes
+
+inventory.py: validating products, validating SKUs, adding a product, recording a sale, restocking, finding and updating products
+
+reports.py: inventory, sales history, low stock, restock history, revenue, recursive units sold, and best seller reports
+
+storage.py: save and load 
+
+Checkpoint: All programs ran correctly after splitting.
 
 Week 12
 ------------------------------------------------------------------------------------------------------------------------
