@@ -702,11 +702,57 @@ Week 12
 ------------------------------------------------------------------------------------------------------------------------
 Progress: Added JSON persistence.
 
+Implemented save and load.
+
+Added a new product "Plate", then saved, closed, and restarted. Expect product to remain in inventory.
+After restarting the json file reads: 
+{
+    "001": {
+        "sku": "001",
+        "name": "Mug",
+        "category": "Kitchenware",
+        "price": 8.5,
+        "quantity": 100,
+        "low_stock": 5,
+        "active": true
+    },
+    "002": {
+        "sku": "002",
+        "name": "Bowl",
+        "category": "Kitchenware",
+        "price": 6.5,
+        "quantity": 85,
+        "low_stock": 10,
+        "active": true
+    },
+    "003": {
+        "sku": "003",
+        "name": "Teapot",
+        "category": "Kitchenware",
+        "price": 25.0,
+        "quantity": 30,
+        "low_stock": 5,
+        "active": true
+    },
+    "004": {
+        "sku": "004",
+        "name": "Plate",
+        "category": "Kitchenware",
+        "price": 5.0,
+        "quantity": 50,
+        "low_stock": 5,
+        "active": true
+    }
+}
+Test was successful, expected result matched actual result.
 
 Week 13
 ------------------------------------------------------------------------------------------------------------------------
 Progress: Implemented inheritance using a Transaction base class and Sale and Restock subclasses.
 
+
+
+Acceptance Check:
 
 Week 14
 ------------------------------------------------------------------------------------------------------------------------
