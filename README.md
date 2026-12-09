@@ -170,8 +170,6 @@ Process finished with exit code 0
 Week 7
 ------------------------------------------------------------------------------------------------------------------------
 Progress: Normalized all entries for SKUs by adding .strip().upper(). Added find product by name to the menu options. The name search includes partial, case insensitive product name searches, so entering "tea" will find "teapot". This is shown below.
-/Users/emilywishart/PycharmProjects/WelcomeScreen/.venv/bin/python /Users/emilywishart/PycharmProjects/WelcomeScreen/sem_project.py 
-
 
 INVENTORY SALES TRACKER
 1. Inventory Report
@@ -678,7 +676,7 @@ main.py: user menu
 
 models.py: Product, Transaction, Sale, and Restock classes
 
-inventory.py: validating products, validating SKUs, adding a product, recording a sale, restocking, finding and updating products
+inventory.py: validating products, validating SKUs, adding a product, recording a sale, restocking, finding products, and updating products
 
 reports.py: inventory, sales history, low stock, restock history, revenue, recursive units sold, and best seller reports
 
@@ -905,6 +903,8 @@ Actual: 35
 Process finished with exit code 0
 
 
-
 Week 16
 ------------------------------------------------------------------------------------------------------------------------
+Progress: Imported all python files into GitHub with the same organization. Verified that all menu options worked properly.
+
+I can confirm that no real data is present, only for testing purposes.
