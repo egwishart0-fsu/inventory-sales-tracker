@@ -943,3 +943,22 @@ Week 16
 Progress: Imported all python files into GitHub with the same organization. Verified that all menu options worked properly.
 
 I can confirm that no real data is present, only for testing purposes.
+
+Final features demonstrated:
+1) inventory report
+2) add product
+3) record sale
+4) restock inventory
+5) find product by SKU
+6) find product by name
+7) update product
+8) low stock report
+9) restock history report
+10) total revenue report
+11) recursive units sold
+12) sales history
+13) best seller data
+14) save data
+15) load data
+16) quit program
+
