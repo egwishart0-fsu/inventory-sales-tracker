@@ -750,14 +750,101 @@ Week 13
 ------------------------------------------------------------------------------------------------------------------------
 Progress: Implemented inheritance using a Transaction base class and Sale and Restock subclasses.
 
+Acceptance Check: One Sale and one restock.
+
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Find Product by Name
+7. Update Product
+8. Low Stock Report
+9. Restock History Report
+10. Total Revenue Report
+11. Recursive Units Sold
+12. Sales History
+13. Best seller
+14. Save Data
+15. Load Data
+16. Quit
+Enter a number from the menu options: 3
+
+Record Sale
+Enter SKU: 002
+Enter quantity sold: 5
+
+Starting Quantity: 85
+Quantity Sold: 5
+Remaining Quantity: 80
+
+Sales Receipt
+Bowl x 5 @ $6.50 = $32.50
 
 
-Acceptance Check:
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Find Product by Name
+7. Update Product
+8. Low Stock Report
+9. Restock History Report
+10. Total Revenue Report
+11. Recursive Units Sold
+12. Sales History
+13. Best seller
+14. Save Data
+15. Load Data
+16. Quit
+Enter a number from the menu options: 4
+
+Restock Inventory
+Enter SKU: 002
+Enter restock amount: 6
+Starting Quantity: 80
+Restocked: 6
+New Quantity: 86
+
+
+INVENTORY SALES TRACKER
+1. Inventory Report
+2. Add Product
+3. Record Sale
+4. Restock Inventory
+5. Find Product by SKU
+6. Find Product by Name
+7. Update Product
+8. Low Stock Report
+9. Restock History Report
+10. Total Revenue Report
+11. Recursive Units Sold
+12. Sales History
+13. Best seller
+14. Save Data
+15. Load Data
+16. Quit
+Enter a number from the menu options: 16
+Program Closed
+
+Process finished with exit code 0
+
+Sale and restock successfully use the transaction class.
 
 Week 14
 ------------------------------------------------------------------------------------------------------------------------
-Progress: Added recursion using a helper function that recursively totals units sold from the sales history list.
+Progress: Added a recursive helper function that totals units sold from the sales history list.
 
+#Recursive Units Sold Report
+def recursive_units_sold(sales, index=0):
+    if index == len(sales):
+        return 0
+    return sales[index].quantity + recursive_units_sold(sales,index + 1)
+    
+Acceptance check: Verify that the recursive total matches the total produced by the standard report.
 
 Week 15
 ------------------------------------------------------------------------------------------------------------------------
