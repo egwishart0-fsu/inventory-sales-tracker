@@ -11,7 +11,7 @@ How to run the program
 ------------------------------------------------------------------------------------------------------------------------
 Navigate to the src folder and open main.py. From this program you will be presented with menu options for every function available. Simply type the number matching your desired action and input the required information. Once you are done you may also save, load, and finally quit the program from the menu options.
 
-To run the tests navigate to the tests folder, open test_product.py and run.
+To run the tests, navigate to the tests folder, open test_product.py, and run.
 
 To view the current data, navigate to the data folder and open the json file.
 
