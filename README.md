@@ -1,6 +1,6 @@
 Inventory-sales-tracker
 ------------------------------------------------------------------------------------------------------------------------
-Emily Wishart
+Emily Wishart,
 Semester Project: Small Store
 
 Project Overview
@@ -23,16 +23,16 @@ data/
     products.json
     
 src/
-    main.py
-    models.py
-    inventory.py
-    reports.py
-    storage.py
+    main.py,
+    models.py,
+    inventory.py,
+    reports.py,
+    storage.py,
 
 tests/
     test_products.py
 
-README.md
+README.md,
 .gitignore
 
 
