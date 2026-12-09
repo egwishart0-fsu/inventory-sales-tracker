@@ -15,6 +15,26 @@ To run the tests, navigate to the tests folder, open test_product.py, and run.
 
 To view the current data, navigate to the data folder and open the json file.
 
+Repository Structure
+------------------------------------------------------------------------------------------------------------------------
+inventory-sales-tracker/
+
+data/
+    products.json
+    
+src/
+    main.py
+    models.py
+    inventory.py
+    reports.py
+    storage.py
+
+tests/
+    test_products.py
+
+README.md
+.gitignore
+
 
 Weekly Progress Reports:
 ------------------------------------------------------------------------------------------------------------------------
