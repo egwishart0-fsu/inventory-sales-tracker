@@ -67,7 +67,32 @@ except ValueError as error:
     print("Expected: error message")
     print("Actual:", error)
 #-----------------------------------------------------------------------------------------
-print("\nTest 10: restock object")
-restock = Restock("001","Mug",15)
-print("Expected Quantity: 15")
-print("Actual:", restock.quantity)
+print("\nTest 10: sale of entire inventory")
+product = Product("002", "Bowl", "Kitchenware", 6.50, 20)
+product.sell(20)
+
+print("Expected Quantity: 0")
+print("Actual:", product.quantity)
+
+#-----------------------------------------------------------------------------------------
+print("\nTest 11: dictionary stores product information")
+
+product = Product("002", "Bowl", "Kitchenware", 6.50, 35)
+data = product.to_dict()
+
+print("Expected Category: Kitchenware")
+print("Actual:", data["category"])
+
+print("Expected Price: 6.5")
+print("Actual:", data["price"])
+
+#-----------------------------------------------------------------------------------------
+print("\nTest 12: oversell does not change quantity")
+product = Product("002", "Bowl", "Kitchenware", 6.50, 35)
+try:
+    product.sell(50)
+except ValueError:
+    pass
+
+print("Expected Quantity: 35")
+print("Actual:", product.quantity)
