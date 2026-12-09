@@ -644,38 +644,26 @@ Test 2: invalid sale
 Expected: error message
 Actual: Sale amount must be greater than 0
 
-Test 3: product dictionary
-Expected SKU: 001
-Actual: 001
-
-Test 4: sale object
-Expected Quantity: 2
-Actual: 2
-
-Test 5: oversell attempt
+Test 3: oversell attempt
 Expected: error message
 Actual: Not enough inventory available
 Quantity Remains: 10
 
-Test 6: low stock
+Test 4: low stock
 Expected: True
 Actual: True
 
-Test 7: not low stock
+Test 5: not low stock
 Expected: False
 Actual: False
 
-Test 8: valid restock
+Test 6: valid restock
 Expected: 15
 Actual: 15
 
-Test 9: invalid restock
+Test 7: invalid restock
 Expected: error message
 Actual: Restock amount must be greater than 0
-
-Test 10: restock object
-Expected Quantity: 15
-Actual: 15
 
 Process finished with exit code 0
 
@@ -838,13 +826,15 @@ Week 14
 ------------------------------------------------------------------------------------------------------------------------
 Progress: Added a recursive helper function that totals units sold from the sales history list.
 
-#Recursive Units Sold Report
-def recursive_units_sold(sales, index=0):
-    if index == len(sales):
-        return 0
-    return sales[index].quantity + recursive_units_sold(sales,index + 1)
+Tested: Invalid sale quantities, oversell attempts, invalid restock quantities, malformed JSON data, and blank product information
     
 Acceptance check: Verify that the recursive total matches the total produced by the standard report.
+
+Expected Result:
+Recursive total matches standard sales total.
+
+Actual Result:
+Recursive and standard totals matched.
 
 Week 15
 ------------------------------------------------------------------------------------------------------------------------
@@ -856,6 +846,64 @@ Low Stock Report
 Total Revenue Report
 Best Seller Report
 Recursive Units Sold Report
+
+Created best seller tie: if two products tie in sales, the first one listed wins.
+
+Final tests:
+
+Test 1: valid sale
+Expected: 6
+Actual: 6
+
+Test 2: invalid sale
+Expected: error message
+Actual: Sale amount must be greater than 0
+
+Test 3: product dictionary
+Expected SKU: 001
+Actual: 001
+
+Test 4: sale object
+Expected Quantity: 2
+Actual: 2
+
+Test 5: oversell attempt
+Expected: error message
+Actual: Not enough inventory available
+Quantity Remains: 10
+
+Test 6: low stock
+Expected: True
+Actual: True
+
+Test 7: not low stock
+Expected: False
+Actual: False
+
+Test 8: valid restock
+Expected: 15
+Actual: 15
+
+Test 9: invalid restock
+Expected: error message
+Actual: Restock amount must be greater than 0
+
+Test 10: sale of entire inventory
+Expected Quantity: 0
+Actual: 0
+
+Test 11: dictionary stores product information
+Expected Category: Kitchenware
+Actual: Kitchenware
+Expected Price: 6.5
+Actual: 6.5
+
+Test 12: oversell does not change quantity
+Expected Quantity: 35
+Actual: 35
+
+Process finished with exit code 0
+
 
 
 Week 16
